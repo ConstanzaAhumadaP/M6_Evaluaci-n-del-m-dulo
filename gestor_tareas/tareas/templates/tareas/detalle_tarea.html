@@ -1,0 +1,6 @@
+{% extends 'tareas/base.html' %}
+{% block content %}
+<h2>{{ tarea.titulo }}</h2>
+<p>{{ tarea.descripcion }}</p>
+<a href="{% url 'lista_tareas' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'tareas/base.html' %}
+{% block content %}
+<h2>Mis Tareas</h2>
+<a href="{% url 'agregar_tarea' %}" class="btn btn-primary mb-3">Agregar Tarea</a>
+<ul class="list-group">
+    {% for tarea in tareas %}
+        <li class="list-group-item">
+            <a href="{% url 'detalle_tarea' forloop.counter0 %}">{{ tarea.titulo }}</a>
+            <a href="{% url 'eliminar_tarea' forloop.counter0 %}" class="btn btn-danger btn-sm float-end">Eliminar</a>
+        </li>
+    {% empty %}
+        <li class="list-group-item">No tienes tareas</li>
+    {% endfor %}
+</ul>
+{% endblock %}
